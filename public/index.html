@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIFA World Cup 2026 - Smart Stadium & Operations Center</title>
+  <!-- Modern clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js for premium live metrics visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="theme-dark">
+
+  <!-- Accessibility Alert for screen readers -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite"></div>
+
+  <!-- Header Navigation -->
+  <header class="app-header">
+    <div class="header-logo">
+      <span class="logo-emoji">🏆</span>
+      <div>
+        <h1>FIFA 2026 SSTOC</h1>
+        <p class="logo-sub">Smart Stadium & Operations Center</p>
+      </div>
+    </div>
+    <nav class="app-nav" aria-label="Main Navigation">
+      <button id="btn-fan-mode" class="nav-btn active" aria-pressed="true">
+        <span class="btn-icon">📣</span> Fan Portal
+      </button>
+      <button id="btn-ops-mode" class="nav-btn" aria-pressed="false">
+        <span class="btn-icon">🎛️</span> Operations Command
+      </button>
+    </nav>
+    <div class="header-controls">
+      <!-- Accessibility Control Panel -->
+      <div class="accessibility-widget" aria-label="Accessibility Settings">
+        <button id="btn-contrast-toggle" class="control-btn" title="Toggle High Contrast Mode" aria-label="Toggle High Contrast Mode">
+          🌓
+        </button>
+        <button id="btn-text-increase" class="control-btn" title="Increase Text Size" aria-label="Increase Text Size">
+          A+
+        </button>
+        <button id="btn-text-reset" class="control-btn" title="Reset Text Size" aria-label="Reset Text Size">
+          A-
+        </button>
+      </div>
+      <div class="status-indicator">
+        <span class="pulse-dot"></span> Live
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Space -->
+  <main class="app-container">
+
+    <!-- ========================================== -->
+    <!-- SECTION 1: FAN PORTAL                      -->
+    <!-- ========================================== -->
+    <section id="section-fan-portal" class="view-panel active-panel" aria-label="Fan Assistant Portal">
+      <div class="panel-intro">
+        <h2>Fan Assistance & Multilingual Assistant</h2>
+        <p>Get instant answers about transit, safety, match schedules, and stadium accessibility.</p>
+      </div>
+
+      <div class="grid-container fan-grid">
+        <!-- Chatbot card -->
+        <div class="card card-chat">
+          <div class="card-header">
+            <h3>💬 Smart Fan AI Assistant</h3>
+            <span class="card-subtitle">Powered by Gemini AI (Multilingual)</span>
+          </div>
+          <div class="chat-wrapper">
+            <div id="chat-messages" class="chat-messages" aria-label="Chat messages history" tabindex="0">
+              <div class="message bot-message">
+                <p>Hello! Welcome to the New York New Jersey Stadium. I am your Smart AI assistant. How can I help you today? You can ask me in English, Español, Français, or any other language!</p>
+                <span class="msg-time">Just now</span>
+              </div>
+            </div>
+            
+            <!-- Quick Prompts tags -->
+            <div class="quick-prompts" aria-label="Quick questions">
+              <button class="quick-tag" data-prompt="What is the clear bag policy?">🎒 Bag Policy</button>
+              <button class="quick-tag" data-prompt="How do I get to the stadium by train?">🚆 Train Transit</button>
+              <button class="quick-tag" data-prompt="Where is the sensory quiet room?">♿ ADA & Quiet Room</button>
+              <button class="quick-tag" data-prompt="Is cash accepted inside concessions?">💳 Cashless Info</button>
+            </div>
+
+            <form id="chat-form" class="chat-input-form">
+              <input type="text" id="chat-input" placeholder="Type your stadium or transit query here..." required aria-label="Type message" maxlength="300">
+              <button type="submit" id="chat-submit" aria-label="Send Message">Send</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Interactive Map and Information Tiers -->
+        <div class="card card-navigation">
+          <div class="card-header">
+            <h3>🗺️ Interactive Stadium Gate Locator</h3>
+            <span class="card-subtitle">Click gates or points of interest to view accessibility and details</span>
+          </div>
+          
+          <div class="map-container">
+            <!-- Inline SVG Stadium Layout -->
+            <svg class="stadium-svg" viewBox="0 0 400 400" aria-label="Stadium map layout showing gates A, B, C, D and facilities">
+              <!-- Background / Parking Ring -->
+              <circle cx="200" cy="200" r="180" class="svg-stadium-ring" />
+              <!-- Transit link track -->
+              <path d="M 50,0 L 50,110" class="svg-transit-rail" />
+              <text x="15" y="40" class="svg-label-rail">Meadowlands Rail</text>
+              
+              <!-- Outer Stadium wall -->
+              <circle cx="200" cy="200" r="140" class="svg-stadium-outer" />
+              <!-- Inner Stadium Pitch -->
+              <rect x="150" y="160" width="100" height="80" rx="10" class="svg-stadium-pitch" />
+              <text x="200" y="205" class="svg-label-pitch">PITCH</text>
+
+              <!-- Gate A (North) -->
+              <circle cx="200" cy="60" r="15" id="map-gate-A" class="svg-interactive-gate" tabindex="0" role="button" aria-label="Gate A Location" />
+              <text x="200" y="64" class="svg-label-gate">A</text>
+
+              <!-- Gate B (East) -->
+              <circle cx="340" cy="200" r="15" id="map-gate-B" class="svg-interactive-gate" tabindex="0" role="button" aria-label="Gate B Location" />
+              <text x="340" y="204" class="svg-label-gate">B</text>
+
+              <!-- Gate C (South) -->
+              <circle cx="200" cy="340" r="15" id="map-gate-C" class="svg-interactive-gate" tabindex="0" role="button" aria-label="Gate C Location" />
+              <text x="200" y="344" class="svg-label-gate">C</text>
+
+              <!-- Gate D (West) -->
+              <circle cx="60" cy="200" r="15" id="map-gate-D" class="svg-interactive-gate" tabindex="0" role="button" aria-label="Gate D Location" />
+              <text x="60" y="204" class="svg-label-gate">D</text>
+
+              <!-- Points of Interest -->
+              <!-- Sensory Quiet Room (Sec 215) -->
+              <g id="map-poi-sensory" class="svg-poi" tabindex="0" role="button" aria-label="Sensory quiet room near Gate D/A">
+                <circle cx="110" cy="110" r="10" />
+                <text x="110" y="114" class="svg-poi-label">♿</text>
+              </g>
+              <!-- Express Bus terminal -->
+              <g id="map-poi-bus" class="svg-poi" tabindex="0" role="button" aria-label="Express bus terminal near Gate C">
+                <circle cx="250" cy="350" r="10" />
+                <text x="250" y="354" class="svg-poi-label">🚌</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="map-info-card" class="info-details-box">
+            <h4 id="info-title">Select a map point (Gates A-D or icons)</h4>
+            <p id="info-description">Click any interactive gate/point on the map above to view location, best parking lots, transit availability, and accessibility infrastructure details.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule Section -->
+      <div class="card card-schedule">
+        <div class="card-header">
+          <h3>📅 FIFA World Cup 2026 Match Schedule</h3>
+          <span class="card-subtitle">East Rutherford Venue Matches (EST timezone)</span>
+        </div>
+        <div class="schedule-table-wrapper">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Match ID</th>
+                <th>Stage</th>
+                <th>Teams</th>
+                <th>Kickoff Time</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-list">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: OPERATIONS COMMAND DASHBOARD   -->
+    <!-- ========================================== -->
+    <section id="section-ops-dashboard" class="view-panel" aria-label="Operations Command Dashboard">
+      <div class="panel-intro">
+        <h2>Stadium Operations & Support Command Center</h2>
+        <p>Real-time queue monitoring, GenAI classification dispatch, and AI decision-support logic.</p>
+      </div>
+
+      <!-- Real-Time Ops Overview Row -->
+      <div class="ops-stats-summary" aria-label="Operations Overview Metrics">
+        <div class="stat-box">
+          <span class="stat-label">👥 Current Occupancy</span>
+          <span class="stat-value" id="stats-attendance">76,420</span>
+          <span class="stat-sub">Capacity: 82,500 (92.6%)</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">⏱️ Avg Wait Time</span>
+          <span class="stat-value" id="stats-avg-wait">21.5 min</span>
+          <span class="stat-sub" id="stats-avg-wait-trend">Steady</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">🚨 Active Incidents</span>
+          <span class="stat-value" id="stats-active-incidents" style="color: var(--status-moderate);">2</span>
+          <span class="stat-sub">First responders deployed</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">🌩️ Active Weather</span>
+          <span class="stat-value" id="stats-weather-status" style="color: var(--status-clear);">No Warnings</span>
+          <span class="stat-sub" id="stats-weather-sub">Wind: 8 mph • Humid: 62%</span>
+        </div>
+      </div>
+
+      <!-- Grid layout for monitoring and decision logic -->
+      <div class="grid-container ops-grid">
+        
+        <!-- Live Gate Queue Monitor -->
+        <div class="card card-monitors">
+          <div class="card-header">
+            <h3>📊 Live Turnstile Congestion Monitors</h3>
+            <span class="card-subtitle">Real-time simulated wait times and entry flows</span>
+          </div>
+          <div class="monitors-list">
+            
+            <div class="monitor-item" data-gate="A">
+              <div class="monitor-meta">
+                <span class="monitor-name">Gate A (North / Rail Transit)</span>
+                <span id="gate-a-status" class="monitor-status status-clear">Clear</span>
+              </div>
+              <div class="gauge-bar-bg">
+                <div id="gate-a-bar" class="gauge-bar-fill" style="width: 25%"></div>
+              </div>
+              <div class="monitor-metrics">
+                <span>Wait Time: <strong id="gate-a-wait">12 min</strong></span>
+                <span>Flow: <strong id="gate-a-flow">85/min</strong></span>
+              </div>
+            </div>
+
+            <div class="monitor-item" data-gate="B">
+              <div class="monitor-meta">
+                <span class="monitor-name">Gate B (East / Lots A-C)</span>
+                <span id="gate-b-status" class="monitor-status status-moderate">Moderate</span>
+              </div>
+              <div class="gauge-bar-bg">
+                <div id="gate-b-bar" class="gauge-bar-fill moderate" style="width: 55%"></div>
+              </div>
+              <div class="monitor-metrics">
+                <span>Wait Time: <strong id="gate-b-wait">24 min</strong></span>
+                <span>Flow: <strong id="gate-b-flow">110/min</strong></span>
+              </div>
+            </div>
+
+            <div class="monitor-item" data-gate="C">
+              <div class="monitor-meta">
+                <span class="monitor-name">Gate C (South / Buses & Rideshare)</span>
+                <span id="gate-c-status" class="monitor-status status-heavy">Congested</span>
+              </div>
+              <div class="gauge-bar-bg">
+                <div id="gate-c-bar" class="gauge-bar-fill heavy" style="width: 85%"></div>
+              </div>
+              <div class="monitor-metrics">
+                <span>Wait Time: <strong id="gate-c-wait">45 min</strong></span>
+                <span>Flow: <strong id="gate-c-flow">62/min</strong></span>
+              </div>
+            </div>
+
+            <div class="monitor-item" data-gate="D">
+              <div class="monitor-meta">
+                <span class="monitor-name">Gate D (West / VIP & ADA)</span>
+                <span id="gate-d-status" class="monitor-status status-clear">Clear</span>
+              </div>
+              <div class="gauge-bar-bg">
+                <div id="gate-d-bar" class="gauge-bar-fill" style="width: 15%"></div>
+              </div>
+              <div class="monitor-metrics">
+                <span>Wait Time: <strong id="gate-d-wait">5 min</strong></span>
+                <span>Flow: <strong id="gate-d-flow">30/min</strong></span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Live Chart Telemetry Visualization -->
+          <div class="chart-container-wrapper">
+            <h4 class="chart-section-title">📊 Live Telemetry - Gate Wait Times (Last 10 Ticks)</h4>
+            <div class="chart-canvas-box">
+              <canvas id="congestion-history-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="simulator-controls">
+            <button id="btn-simulate-surge" class="btn-secondary">⚡ Simulate Subway Surge</button>
+            <button id="btn-simulate-reset" class="btn-outline">🔄 Reset Metrics</button>
+          </div>
+        </div>
+
+        <!-- Incident Reporting & AI Dispatcher -->
+        <div class="card card-dispatch">
+          <div class="card-header">
+            <h3>⚠️ Field Incident Log & Smart Dispatch</h3>
+            <span class="card-subtitle">Volunteers and staff log issues to be auto-classified by GenAI</span>
+          </div>
+          
+          <form id="incident-form" class="incident-input-form">
+            <div class="form-group">
+              <label for="incident-location">Incident Location</label>
+              <select id="incident-location" required>
+                <option value="">Select Location...</option>
+                <option value="Gate A Plaza">Gate A Plaza</option>
+                <option value="Gate B Entrance">Gate B Entrance</option>
+                <option value="Gate C Bus Loop">Gate C Bus Loop</option>
+                <option value="Gate D ADA Lanes">Gate D ADA Lanes</option>
+                <option value="Section 105 Concourse">Section 105 Concourse</option>
+                <option value="Section 215 Family Area">Section 215 Family Area</option>
+                <option value="Section 316 Upper Tier">Section 316 Upper Tier</option>
+                <option value="Lot 7 Rideshare Hub">Lot 7 Rideshare Hub</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="incident-description">Issue Description</label>
+              <textarea id="incident-description" rows="3" placeholder="e.g. Broken elevator, fan collapsed, trash spill, crowd conflict..." required></textarea>
+            </div>
+            <button type="submit" id="btn-dispatch-submit" class="btn-primary">Analyze & Dispatch</button>
+          </form>
+
+          <!-- Live incident feed -->
+          <div class="incident-log-section">
+            <h4>Live Incident Feed</h4>
+            <div id="incident-list" class="incident-list-container" tabindex="0" aria-label="Incident log alerts">
+              <!-- Mocks loaded initially -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time AI Decision Support -->
+        <div class="card card-decision-support">
+          <div class="card-header">
+            <h3>🧠 Command Decision Support & Scenarios</h3>
+            <span class="card-subtitle">Generate emergency protocols and redirect plans based on live parameters</span>
+          </div>
+
+          <div class="decision-inputs">
+            <div class="form-group">
+              <label for="ops-weather">Active Weather Alert</label>
+              <select id="ops-weather">
+                <option value="Clear sky - No active warnings">Clear sky - No active warnings</option>
+                <option value="Heavy rain expected at halftime (50% probability)">Heavy rain expected at halftime (50% probability)</option>
+                <option value="Thunderstorm Warning - Evacuation Standby">Thunderstorm Warning - Evacuation Standby</option>
+                <option value="Excessive Heat Advisory (34°C / 93°F)">Excessive Heat Advisory (34°C / 93°F)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ops-scenario">Custom Scenario / Operational Issue</label>
+              <textarea id="ops-scenario" rows="2" placeholder="e.g. Gate C bus shuttle delayed, Gate A turnout higher than forecast..."></textarea>
+            </div>
+            <button id="btn-generate-decisions" class="btn-primary font-bold">Generate AI Mitigation Plan</button>
+          </div>
+
+          <!-- Output of AI Action Plan -->
+          <div id="decision-output-container" class="decision-output-box hidden" aria-live="polite">
+            <div class="decision-header">
+              <span class="decision-alert-badge" id="decision-badge">YELLOW</span>
+              <h4 id="decision-assessment-title">Scenario Assessment</h4>
+            </div>
+            <p id="decision-assessment-text" class="decision-text"></p>
+            
+            <h5>Tactical Operations Action Plan:</h5>
+            <ul id="decision-actions" class="decision-list">
+              <!-- AI items -->
+            </ul>
+
+            <h5>Public Broadcast Notice (EN/ES):</h5>
+            <div id="decision-broadcast" class="broadcast-banner"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; FIFA World Cup 2026 Stadium Operations Assistant. Made for MetLife Stadium (New York New Jersey Host City). Zero-cost lightweight GenAI integration.</p>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

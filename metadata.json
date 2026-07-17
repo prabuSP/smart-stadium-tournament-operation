@@ -1,0 +1,6 @@
+{
+  "name": "Smart Stadium & Tournament Operations Center",
+  "description": "FIFA World Cup 2026 Smart Stadium & Tournament Operations Center (SSTOC)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

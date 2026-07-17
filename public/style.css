@@ -1,0 +1,1160 @@
+/* ==========================================================================
+   FIFA 2026 SSTOC - Premium Design System (Vanilla CSS)
+   ========================================================================== */
+
+/* Design Tokens & Theme Variables */
+:root {
+  --bg-primary: hsl(222, 25%, 7%);
+  --bg-secondary: hsl(222, 25%, 11%);
+  --bg-card: hsla(222, 25%, 13%, 0.7);
+  --bg-card-hover: hsla(222, 25%, 17%, 0.85);
+  --border-color: hsl(222, 16%, 22%);
+  --border-color-glow: hsla(140, 100%, 42%, 0.3);
+  
+  /* Vibrant Accent Palette */
+  --accent-green: hsl(142, 70%, 48%);
+  --accent-green-glow: hsla(142, 70%, 48%, 0.15);
+  --accent-blue: hsl(199, 90%, 52%);
+  --accent-blue-glow: hsla(199, 90%, 52%, 0.15);
+  
+  /* Status Colors */
+  --status-clear: hsl(142, 70%, 48%);
+  --status-moderate: hsl(45, 90%, 50%);
+  --status-heavy: hsl(32, 95%, 52%);
+  --status-critical: hsl(355, 85%, 55%);
+  --bg-critical-glow: hsla(355, 85%, 55%, 0.15);
+
+  /* Typography Colors */
+  --text-main: hsl(210, 20%, 96%);
+  --text-muted: hsl(210, 10%, 65%);
+  --text-dark: hsl(222, 25%, 12%);
+
+  /* Animation Speeds */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s ease-out;
+
+  /* Card blur setting (Glassmorphism) */
+  --glass-blur: blur(12px) saturate(180%);
+}
+
+/* -------------------------------------------------------------
+   High Contrast Theme Overrides (Accessibility Priority)
+   ------------------------------------------------------------- */
+body.theme-high-contrast {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-card: #0c0c0c;
+  --bg-card-hover: #161616;
+  --border-color: #ffffff;
+  --border-color-glow: #ffffff;
+  --accent-green: #00ff00;
+  --accent-blue: #00ffff;
+  --status-clear: #00ff00;
+  --status-moderate: #ffff00;
+  --status-heavy: #ff8800;
+  --status-critical: #ff0000;
+  --text-main: #ffffff;
+  --text-muted: #e0e0e0;
+  --glass-blur: none;
+}
+
+/* Font Sizing Toggles (Accessibility Priority) */
+body.font-large {
+  font-size: 1.15rem;
+}
+body.font-large h1 { font-size: 2.2rem; }
+body.font-large h2 { font-size: 1.8rem; }
+body.font-large h3 { font-size: 1.45rem; }
+body.font-large p, body.font-large button, body.font-large input { font-size: 1.1rem; }
+
+body.font-xl {
+  font-size: 1.3rem;
+}
+body.font-xl h1 { font-size: 2.5rem; }
+body.font-xl h2 { font-size: 2.1rem; }
+body.font-xl h3 { font-size: 1.65rem; }
+body.font-xl p, body.font-xl button, body.font-xl input { font-size: 1.25rem; }
+
+/* -------------------------------------------------------------
+   General Styles & Layout Reset
+   ------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  transition: var(--transition-smooth);
+}
+
+h1, h2, h3, h4, .logo-emoji {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Screen Reader Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-green);
+}
+
+/* Focus outline for keyboard navigation (Accessibility Priority) */
+*:focus-visible {
+  outline: 3px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+/* -------------------------------------------------------------
+   Header & Navigation
+   ------------------------------------------------------------- */
+.app-header {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.logo-emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.header-logo h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--text-main) 30%, var(--accent-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: -2px;
+}
+
+.app-nav {
+  display: flex;
+  background-color: var(--bg-primary);
+  padding: 0.35rem;
+  border-radius: 30px;
+  border: 1px solid var(--border-color);
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition-smooth);
+}
+
+.nav-btn:hover {
+  color: var(--text-main);
+}
+
+.nav-btn.active {
+  background-color: var(--accent-green);
+  color: var(--text-dark);
+  box-shadow: 0 4px 15px var(--accent-green-glow);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.accessibility-widget {
+  display: flex;
+  gap: 0.4rem;
+  border-right: 1px solid var(--border-color);
+  padding-right: 1rem;
+}
+
+.control-btn {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.85rem;
+  transition: var(--transition-fast);
+}
+
+.control-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-1px);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-green);
+  background-color: var(--accent-green-glow);
+  padding: 0.35rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 255, 0, 0.15);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-green);
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 10px var(--accent-green); }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
+
+/* -------------------------------------------------------------
+   Page Shell & Containers
+   ------------------------------------------------------------- */
+.app-container {
+  flex: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.view-panel {
+  display: none;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.view-panel.active-panel {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-intro {
+  margin-bottom: 2rem;
+}
+
+.panel-intro h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.panel-intro p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* -------------------------------------------------------------
+   Dashboard Grid Layout
+   ------------------------------------------------------------- */
+.grid-container {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.fan-grid {
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.ops-grid {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+@media (max-width: 1024px) {
+  .fan-grid { grid-template-columns: 1fr; }
+  .ops-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .ops-grid { grid-template-columns: 1fr; }
+  .app-header { flex-direction: column; gap: 1rem; text-align: center; }
+  .accessibility-widget { border-right: none; padding-right: 0; }
+}
+
+/* -------------------------------------------------------------
+   Card Aesthetics (Glassmorphism)
+   ------------------------------------------------------------- */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  border-color: var(--border-color-glow);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.8rem;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+  display: block;
+}
+
+/* -------------------------------------------------------------
+   Smart Chatbot CSS
+   ------------------------------------------------------------- */
+.chat-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 420px;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 320px;
+  margin-bottom: 1rem;
+}
+
+.message {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  position: relative;
+  animation: popMessage 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popMessage {
+  from { opacity: 0; transform: scale(0.95) translateY(5px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.bot-message {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-green);
+  align-self: flex-start;
+}
+
+.user-message {
+  background-color: var(--accent-blue);
+  color: var(--text-dark);
+  align-self: flex-end;
+  font-weight: 500;
+}
+
+.msg-time {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 0.3rem;
+  text-align: right;
+}
+.user-message .msg-time {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.quick-tag {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.quick-tag:hover {
+  border-color: var(--accent-green);
+  background-color: var(--accent-green-glow);
+  transform: translateY(-1px);
+}
+
+.chat-input-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-input-form input {
+  flex: 1;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: var(--transition-fast);
+}
+
+.chat-input-form input:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+}
+
+.chat-input-form button {
+  background-color: var(--accent-blue);
+  color: var(--text-dark);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.chat-input-form button:hover {
+  background-color: hsl(199, 90%, 60%);
+  transform: translateY(-1px);
+}
+
+/* -------------------------------------------------------------
+   Interactive SVG Stadium Map
+   ------------------------------------------------------------- */
+.map-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.stadium-svg {
+  max-height: 280px;
+  width: 100%;
+}
+
+.svg-stadium-ring {
+  fill: none;
+  stroke: var(--border-color);
+  stroke-width: 6;
+  stroke-dasharray: 8 6;
+}
+
+.svg-transit-rail {
+  fill: none;
+  stroke: var(--accent-blue);
+  stroke-width: 4;
+  stroke-dasharray: 6 4;
+}
+
+.svg-label-rail {
+  fill: var(--accent-blue);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.svg-stadium-outer {
+  fill: var(--bg-secondary);
+  stroke: var(--border-color);
+  stroke-width: 4;
+}
+
+.svg-stadium-pitch {
+  fill: hsl(142, 60%, 25%);
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.svg-label-pitch {
+  fill: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  text-anchor: middle;
+  letter-spacing: 0.1em;
+}
+
+.svg-interactive-gate {
+  fill: var(--bg-primary);
+  stroke: var(--accent-green);
+  stroke-width: 3;
+  cursor: pointer;
+  transition: fill 0.2s, r 0.2s;
+}
+
+.svg-interactive-gate:hover, .svg-interactive-gate:focus {
+  fill: var(--accent-green);
+  r: 18;
+}
+
+.svg-interactive-gate.active-gate {
+  fill: var(--accent-green);
+  stroke: #ffffff;
+  r: 18;
+}
+
+.svg-label-gate {
+  fill: var(--text-main);
+  font-size: 11px;
+  font-weight: 800;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.svg-interactive-gate:hover + text,
+.svg-interactive-gate:focus + text,
+.svg-interactive-gate.active-gate + text {
+  fill: var(--text-dark);
+}
+
+.svg-poi {
+  cursor: pointer;
+}
+.svg-poi circle {
+  fill: var(--bg-primary);
+  stroke: var(--accent-blue);
+  stroke-width: 2;
+  transition: var(--transition-fast);
+}
+.svg-poi:hover circle, .svg-poi:focus circle {
+  fill: var(--accent-blue);
+}
+.svg-poi-label {
+  font-size: 10px;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.info-details-box {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-blue);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.info-details-box h4 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+  color: var(--accent-blue);
+}
+
+.info-details-box p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* -------------------------------------------------------------
+   Matches Schedule Table
+   ------------------------------------------------------------- */
+.schedule-table-wrapper {
+  overflow-x: auto;
+  margin-top: 0.5rem;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.schedule-table th, .schedule-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.schedule-table th {
+  background-color: var(--bg-secondary);
+  color: var(--text-muted);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+}
+
+.schedule-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.badge-status {
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+.badge-status.scheduled {
+  background-color: var(--accent-blue-glow);
+  color: var(--accent-blue);
+  border: 1px solid rgba(0, 200, 255, 0.2);
+}
+
+/* -------------------------------------------------------------
+   Operations - Turnstile Congestion Monitors
+   ------------------------------------------------------------- */
+.monitors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.monitor-item {
+  background-color: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+.monitor-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.monitor-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.monitor-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 10px;
+  text-transform: uppercase;
+}
+
+.status-clear {
+  background-color: rgba(0, 255, 0, 0.15);
+  color: var(--status-clear);
+  border: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.status-moderate {
+  background-color: rgba(255, 200, 0, 0.15);
+  color: var(--status-moderate);
+  border: 1px solid rgba(255, 200, 0, 0.2);
+}
+
+.status-heavy {
+  background-color: rgba(255, 120, 0, 0.15);
+  color: var(--status-heavy);
+  border: 1px solid rgba(255, 120, 0, 0.2);
+}
+
+.status-critical {
+  background-color: var(--bg-critical-glow);
+  color: var(--status-critical);
+  border: 1px solid rgba(255, 0, 0, 0.2);
+}
+
+.gauge-bar-bg {
+  background-color: var(--bg-secondary);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.gauge-bar-fill {
+  height: 100%;
+  background-color: var(--accent-green);
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.gauge-bar-fill.moderate {
+  background-color: var(--status-moderate);
+}
+
+.gauge-bar-fill.heavy {
+  background-color: var(--status-heavy);
+}
+
+.gauge-bar-fill.critical {
+  background-color: var(--status-critical);
+}
+
+.monitor-metrics {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.monitor-metrics strong {
+  color: var(--text-main);
+}
+
+.simulator-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-secondary {
+  background-color: var(--accent-green-glow);
+  color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  flex: 1;
+  transition: var(--transition-fast);
+}
+.btn-secondary:hover {
+  background-color: var(--accent-green);
+  color: var(--text-dark);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  transition: var(--transition-fast);
+}
+.btn-outline:hover {
+  border-color: var(--text-main);
+  color: var(--text-main);
+}
+
+/* -------------------------------------------------------------
+   Incident Reporting & Log
+   ------------------------------------------------------------- */
+.incident-input-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.form-group select, .form-group textarea {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  transition: var(--transition-fast);
+}
+.form-group select:focus, .form-group textarea:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+}
+
+.btn-primary {
+  background-color: var(--accent-green);
+  color: var(--text-dark);
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-align: center;
+}
+.btn-primary:hover {
+  background-color: hsl(142, 70%, 58%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--accent-green-glow);
+}
+
+.incident-log-section h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.3rem;
+  color: var(--text-muted);
+}
+
+.incident-list-container {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.incident-card {
+  background-color: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border-color);
+  padding: 0.75rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  border-left: 3px solid var(--border-color);
+}
+.incident-card.severity-low { border-left-color: var(--status-clear); }
+.incident-card.severity-medium { border-left-color: var(--status-moderate); }
+.incident-card.severity-high { border-left-color: var(--status-heavy); }
+.incident-card.severity-critical { border-left-color: var(--status-critical); }
+
+.incident-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.incident-loc {
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+.incident-sev-badge {
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+}
+.sev-low { background: rgba(0, 255, 0, 0.1); color: var(--status-clear); }
+.sev-medium { background: rgba(255, 200, 0, 0.1); color: var(--status-moderate); }
+.sev-high { background: rgba(255, 120, 0, 0.1); color: var(--status-heavy); }
+.sev-critical { background: rgba(255, 0, 0, 0.1); color: var(--status-critical); }
+
+.incident-desc {
+  color: var(--text-main);
+}
+.incident-dispatch {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-style: italic;
+  margin-top: 0.2rem;
+}
+
+/* -------------------------------------------------------------
+   AI Decision Support Box Output
+   ------------------------------------------------------------- */
+.decision-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.decision-output-box {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-top: 0.5rem;
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.decision-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.decision-alert-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+.decision-alert-badge.badge-green { background-color: var(--status-clear); }
+.decision-alert-badge.badge-yellow { background-color: var(--status-moderate); color: #000; }
+.decision-alert-badge.badge-orange { background-color: var(--status-heavy); }
+.decision-alert-badge.badge-red { background-color: var(--status-critical); }
+
+.decision-output-box h5 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.05em;
+}
+
+.decision-text {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.decision-list {
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.broadcast-banner {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--accent-blue);
+  border-radius: 6px;
+  padding: 0.75rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  line-height: 1.4;
+  margin-top: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.broadcast-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: var(--accent-blue);
+}
+
+/* -------------------------------------------------------------
+   Footer Section
+   ------------------------------------------------------------- */
+.app-footer {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   SSTOC Premium Design Additions: Telemetry Chart, Stats Row & Pulses
+   ========================================================================== */
+.ops-stats-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.stat-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.stat-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-color-glow);
+  box-shadow: 0 6px 20px rgba(0, 255, 0, 0.05);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.stat-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-main);
+  margin-bottom: 0.2rem;
+}
+
+.stat-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.chart-container-wrapper {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.chart-section-title {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.chart-canvas-box {
+  position: relative;
+  height: 160px;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  padding: 0.5rem;
+}
+
+/* Responsiveness adjustments for stats row */
+@media (max-width: 1024px) {
+  .ops-stats-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .ops-stats-summary {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Pulsing gate animation on the SVG map */
+.active-gate {
+  animation: pulse-active-gate 2s infinite ease-in-out;
+}
+
+@keyframes pulse-active-gate {
+  0% { r: 15; stroke-width: 3; }
+  50% { r: 19; stroke-width: 5; stroke: #ffffff; }
+  100% { r: 15; stroke-width: 3; }
+}
+
+/* Beautiful custom highlight effect on POI click */
+.svg-poi:focus circle, .svg-poi:hover circle {
+  stroke: #ffffff;
+  stroke-width: 3px;
+  filter: drop-shadow(0 0 4px var(--accent-blue));
+}
+
